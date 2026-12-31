@@ -31,6 +31,7 @@ PIDControl::PIDControl(double kp, double ki, double kd, double MOE, int minReach
 
 void PIDControl::computeFromError(double error, int deltaTime) {
     newError = error;
+    if (prevError == 1e9) prevError = newError; // first call: no derivative kick
     
     if (fabs(newError) < starti) {
         sumError += newError;

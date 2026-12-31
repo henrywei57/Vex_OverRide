@@ -14,46 +14,46 @@ bool ifrhf = 1;
 
 void intake(){
     if(Inta){
-        armbig.set(true);
+        // armbig.set(true);
         Inta = 0;
     }
     else if(!Inta){
-        armbig.set(false);
+        // armbig.set(false);
         Inta = 1;
     }
 }
 
 void mogo_clamp(){
     if(Clamp){
-        clamp.set(1);
+        // clamp.set(1);
         Clamp = 0;
     }
     else if(!Clamp){
-        clamp.set(false);
+        // clamp.set(false);
         Clamp = 1;
     }
 }
 void asdr(){
     if(ifrhf){
-        armsmall.set(1);
+        // armsmall.set(1);
         ifrhf = 0;
     }
     else if(!ifrhf){
-        armsmall.set(0);
+        // armsmall.set(0);
         ifrhf = 1;
     }
 }
 
 void armup(){
-    arm.spin(fwd,35,pct);
+    // arm.spin(fwd,35,pct);
     wait(100,msec);
-    arm.stop(hold);
+    // arm.stop(hold);
 }
 
 void armdown(){
-    arm.spin(reverse,35,pct);
+    // arm.spin(reverse,35,pct);
     wait(100,msec);
-    arm.stop(hold);
+    // arm.stop(hold);
     
 }
 bool armmermer = false;

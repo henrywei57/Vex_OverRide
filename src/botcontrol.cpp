@@ -100,8 +100,11 @@ float to_volt(float percent){
 }
 
 void arcadeDrive(){
+    // Brain.Screen.clearScreen();
+    // Brain.Screen.print("sb");
+
   float throttle = deadband(con.Axis3.value(), 5);
-  float turn = deadband(con.Axis1.value(), 5);
+  float turn = -deadband(con.Axis1.value(), 5);
   leftmo.spin(fwd, throttle-turn, pct);
   rightmo.spin(fwd, throttle+turn, pct);
 }
@@ -121,17 +124,17 @@ bool manualControl = false;
 
 void spinToPlace() {
     double kp = 0.8;
-    error = target - lb.position(deg);
+    // error = target - lb.position(deg);
 
     if (abs(error) < 10) {
         if(!con.ButtonY.pressing()){
-            arm.stop(hold);
+            // arm.stop(hold);
         }
         return;
     }
 
     double velo = kp * error;
-    arm.spin(fwd, -velo, pct);
+    // arm.spin(fwd, -velo, pct);
 }
 
 
@@ -149,9 +152,9 @@ void nextRing(){
 
 
 void boom(){
-    arm.spin(fwd,100,pct);
+    // arm.spin(fwd,100,pct);
     wait(400,msec);
-    arm.stop();
+    // arm.stop();
 }
 
 
@@ -179,7 +182,7 @@ void initializeArm(){
 
 
 void driver() {
-    lb.resetPosition();
+    // lb.resetPosition();
     int county = 0;
     // if(autonoption == 3||autonoption == 4){
     //     vex::thread asdddasdefeww(redffffilter);  
@@ -194,7 +197,7 @@ void driver() {
 
 
 
-        int detectedColor = colorseancor.hue();
+        // int detectedColor = colorseancor.hue();
 
         
         // if (!isThreadRunning && hehe) {
@@ -210,14 +213,24 @@ void driver() {
         //         intas.stop(coast);
         //     }
         // }
-            if (con.ButtonR1.pressing() && !isThreadRunning) {
-                intas.spin(fwd, -100, pct);
-            } else if (con.ButtonR2.pressing() && !isThreadRunning) {
-                intas.spin(reverse, -100, pct);
-            } else if (!isThreadRunning) {
-                intas.stop(coast);
+            if (con.ButtonR1.pressing() && intas.position(deg)>-1100) {
+                intas.spin(fwd, -10, volt);
+            } else if (con.ButtonR2.pressing()&& intas.position(deg)<10) {
+                intas.spin(reverse, -4, volt);
+            } else if (con.ButtonL2.pressing()) {
+                // cla1.spin(reverse, -2, volt);
+            } else if (con.ButtonL1.pressing()) {
+                // cla1.spin(fwd, -2, volt);
+            }else{
+                intas.stop(hold);
+                // cla1.stop(hold);
             }
-
+            cla1.spin(reverse,12,volt);
+            if(cla2.position(deg)<-5){
+                cla2.spin(fwd,3,volt);
+            }else if(cla2.position(deg)<-15){
+                cla2.spin(fwd,6,volt);
+            }
             
 
 
@@ -231,17 +244,17 @@ void driver() {
         // }
 
         
-        Brain.Screen.clearScreen();
-        Brain.Screen.setCursor(1, 1);
-        Brain.Screen.printAt(10,10,"Arm: %.2f temp", inta2.temperature(celsius));
+        // Brain.Screen.clearScreen();
+        // Brain.Screen.setCursor(1, 1);
+        // Brain.Screen.printAt(10,10,"Arm: %.2f temp", inta2.temperature(celsius));
 
-        Brain.Screen.printAt(100,20,"%.2f l1", l1.temperature(celsius));
-        Brain.Screen.printAt(100,40,"%.2f l2", l2.temperature(celsius));
-        Brain.Screen.printAt(100,60,"%.2f l3", l3.temperature(celsius));
+        // Brain.Screen.printAt(100,20,"%.2f l1", l1.temperature(celsius));
+        // Brain.Screen.printAt(100,40,"%.2f l2", l2.temperature(celsius));
+        // // Brain.Screen.printAt(100,60,"%.2f l3", l3.temperature(celsius));
         
-        Brain.Screen.printAt(300,20,"%.2f r1", r1.temperature(celsius));
-        Brain.Screen.printAt(300,40,"%.2f r2", r2.temperature(celsius));
-        Brain.Screen.printAt(300,60,"%.2f r3", r3.temperature(celsius));
+        // Brain.Screen.printAt(300,20,"%.2f r1", r1.temperature(celsius));
+        // Brain.Screen.printAt(300,40,"%.2f r2", r2.temperature(celsius));
+        // // Brain.Screen.printAt(300,60,"%.2f r3", r3.temperature(celsius));
 
 
 
